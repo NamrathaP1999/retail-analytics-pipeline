@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension with derived tenure fields.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+      - name: tenure_days
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: dim_products
+    description: Product dimension with margin economics.
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: unit_margin
+        tests:
+          - not_null
+      - name: margin_pct
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: Order fact table enriched with product costs, gross margin, and return flags.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: total_amount
+        tests:
+          - not_null

@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw tables loaded from CSVs by the Pydantic-validated ingestion layer.
+    schema: bronze
+    tables:
+      - name: customers
+        description: Registered customers.
+        columns:
+          - name: customer_id
+            description: Primary key.
+            tests:
+              - unique
+              - not_null
+          - name: email
+            tests:
+              - not_null
+          - name: signup_at
+            tests:
+              - not_null
+      - name: products
+        description: Product catalog.
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null
+          - name: unit_price
+            tests:
+              - not_null
+      - name: orders
+        description: Order line items.
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('bronze', 'customers')
+                  field: customer_id
+          - name: product_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('bronze', 'products')
+                  field: product_id
+          - name: quantity
+            tests:
+              - not_null
+      - name: returns
+        description: Orders that were returned.
+        columns:
+          - name: return_id
+            tests:
+              - unique
+              - not_null
+          - name: order_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('bronze', 'orders')
+                  field: order_id
