@@ -1,0 +1,43 @@
+[project]
+name = "retail-analytics-pipeline"
+version = "0.1.0"
+description = "End-to-end data engineering pipeline: synthetic e-commerce data through a DuckDB + dbt medallion warehouse to a Streamlit dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Namratha Prakash", email = "namratha.prakash@gwu.edu" },
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+    "transformations/target",
+    "transformations/dbt_packages",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
+    "N",      # pep8-naming
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "E501",   # line length is handled by the formatter
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q --strict-markers --strict-config"
+testpaths = ["tests"]

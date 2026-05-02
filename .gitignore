@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Data — raw and generated outputs live outside the repo
+data/
+!data/.gitkeep
+*.csv
+!tests/fixtures/*.csv
+*.parquet
+
+# DuckDB files
+*.duckdb
+*.duckdb.wal
+
+# dbt
+transformations/target/
+transformations/dbt_packages/
+transformations/logs/
+transformations/.user.yml
+
+# Secrets and local configs
+.env
+.env.local
+transformations/profiles.yml
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+tmp/
