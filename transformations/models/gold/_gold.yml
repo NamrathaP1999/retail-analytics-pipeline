@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: Daily and monthly revenue rollup with active-customer counts and gross margin.
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: net_revenue
+        tests:
+          - not_null
+      - name: avg_order_value
+        tests:
+          - not_null
+
+  - name: mart_product_leaderboard
+    description: Product ranking by net revenue, with return rate and effective margin.
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: net_revenue
+        tests:
+          - not_null
+      - name: return_rate
+        tests:
+          - not_null
+
+  - name: mart_customer_ltv
+    description: Per-customer lifetime value rollup with signup cohort month for cohort analysis.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: signup_cohort_month
+        tests:
+          - not_null
+      - name: lifetime_net_revenue
+        tests:
+          - not_null
+
+  - name: mart_return_rate_by_category
+    description: Return rate and refund loss rolled up by product category.
+    columns:
+      - name: category
+        tests:
+          - unique
+          - not_null
+      - name: return_rate
+        tests:
+          - not_null
