@@ -35,7 +35,6 @@ transformations/.user.yml
 # Secrets and local configs
 .env
 .env.local
-transformations/profiles.yml
 
 # Streamlit
 .streamlit/secrets.toml
