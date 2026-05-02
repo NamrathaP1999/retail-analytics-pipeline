@@ -22,7 +22,7 @@ streamlit>=1.40.0
 plotly>=5.22.0
 
 # Configuration
-python-dotenv>=1.0.0
+python-dotenv>=1.2.2
 
 # Testing
 pytest>=8.0.0
