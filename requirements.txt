@@ -11,7 +11,7 @@ pyarrow>=24.0.0
 pydantic>=2.7.0
 
 # Synthetic data generation
-faker>=25.0.0
+faker>=40.15.0
 
 # CLI ergonomics
 typer>=0.25.1
