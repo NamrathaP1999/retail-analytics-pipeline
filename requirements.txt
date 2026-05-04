@@ -15,7 +15,7 @@ faker>=25.0.0
 
 # CLI ergonomics
 typer>=0.25.1
-rich>=13.7.0
+rich>=15.0.0
 
 # Dashboard
 streamlit>=1.40.0
